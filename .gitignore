@@ -1,0 +1,9 @@
+/Alethic-Print-D3.tokens.json
+/Alethic-Publishing-D3.zip
+/dist/
+/examples/report.aux
+/examples/report.log
+/examples/report.out
+/examples/report.pdf
+__pycache__/
+/.venv/

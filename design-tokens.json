@@ -1,0 +1,388 @@
+{
+  "meta": {
+    "name": "Alethic Insight · Publishing",
+    "version": "0.2.3",
+    "base": "Print D.3",
+    "paletteSource": "Alethic Insight v12.1 / design-tokens.json / colors.light",
+    "format": "自定义 JSON；{a.b} 为根节点起的完整引用。Pt 为物理点，Mm 为毫米，Em 为相对正文大小，色值为 sRGB。",
+    "scope": "白底 A4 中文与英文混排。字号按最终印刷尺寸计。绘图助手从 JSON 读取参数，Word、LaTeX 和独立 mplstyle 为同版静态模板。",
+    "usage": {
+      "latex": "XeLaTeX 编译两次。示例见 alethic.cls。表格使用 \\atable，图题使用 \\aicaptiontitle{...}，另有 \\airowlabel 和 \\aipromptlabel。",
+      "word": "双击 alethic.dotx，保留分节符。Caption 用于图注，AI Figure Label 用于编号和图题。AI Table 与 AI Table Head 用于表格。可选 AI Row Label、AI Prompt 和 AI Prompt Label 排样本与提示词。",
+      "fonts": "安装思源宋体 SC Medium、思源黑体 SC Regular/Bold、Ysabeau Office 和 Source Sans 3。字体不随本包分发。",
+      "plots": "Python 3.10+，Matplotlib 3.8+。将 alethic_plot.py、alethic.mplstyle 和本文件放在同一目录。"
+    },
+    "palette": "Print D.1"
+  },
+  "ref": {
+    "site": {
+      "ink": "#151627",
+      "muted": "#4C5779",
+      "accent": "#3D58D1",
+      "bg": "#F5F5FA",
+      "button": "#FFFFFF"
+    },
+    "print": {
+      "strong": "#80869A",
+      "light": "#C2C2C7",
+      "grid": "#DADCE5",
+      "secondary": "#30384D"
+    },
+    "font": {
+      "hanDisplay": "Source Han Sans SC",
+      "latinDisplay": "Source Sans 3",
+      "hanText": "Source Han Serif SC",
+      "latinText": "Ysabeau Office"
+    }
+  },
+  "semantic": {
+    "paper": "{ref.site.button}",
+    "ink": "{ref.site.ink}",
+    "secondary": "{ref.print.secondary}",
+    "navigation": "{ref.site.accent}",
+    "link": "{ref.site.accent}",
+    "frame": "{ref.print.strong}",
+    "divider": "{ref.print.light}",
+    "grid": "{ref.print.grid}",
+    "display": {
+      "han": "{ref.font.hanDisplay}",
+      "latin": "{ref.font.latinDisplay}",
+      "weight": 700
+    },
+    "label": {
+      "han": "{ref.font.hanDisplay}",
+      "latin": "{ref.font.latinDisplay}",
+      "weight": 400
+    },
+    "reading": {
+      "han": "{ref.font.hanText}",
+      "latin": "{ref.font.latinText}",
+      "hanWeight": 500,
+      "latinWeight": 400
+    },
+    "brand": "{ref.site.accent}"
+  },
+  "layout": {
+    "paperMm": [
+      210,
+      297
+    ],
+    "marginMm": {
+      "top": 20,
+      "right": 13.5,
+      "bottom": 18,
+      "left": 13.5
+    },
+    "columns": 2,
+    "columnMm": 89,
+    "gutterMm": 5,
+    "spanMm": 183,
+    "summary": {
+      "leftStartPt": 38.35,
+      "rightStartPt": 174.4
+    }
+  },
+  "type": {
+    "title": {
+      "face": "{semantic.display}",
+      "sizePt": 27,
+      "color": "{semantic.ink}"
+    },
+    "section": {
+      "face": "{semantic.display}",
+      "sizePt": 15,
+      "prefixColor": "{semantic.navigation}",
+      "color": "{semantic.ink}"
+    },
+    "subsection": {
+      "face": "{semantic.display}",
+      "sizePt": 13,
+      "color": "{semantic.ink}"
+    },
+    "minor": {
+      "face": "{semantic.display}",
+      "sizePt": 11,
+      "color": "{semantic.ink}"
+    },
+    "body": {
+      "face": "{semantic.reading}",
+      "color": "{semantic.ink}",
+      "sizePt": 10,
+      "leadingPt": 16.5,
+      "paragraphGapPt": 3,
+      "leadingRangePt": [
+        14.1,
+        17
+      ],
+      "note": "默认行距 16.5 pt。D.3 实验报告密排段落用 14.1–14.6 pt，结果分析用 17 pt。依据内容调整行距，保留 10 pt 正文。"
+    },
+    "mix": {
+      "hanLatinEm": 0.1625,
+      "hanNumberEm": 0.125,
+      "keepTogether": [
+        "第 + 数字",
+        "图 + 数字",
+        "数字 + 量词"
+      ],
+      "docx": {
+        "latinSpaceRunPtAt10": 6.5,
+        "numberSpaceRunPtAt10": 5,
+        "note": "沿用 B 版空格字号；Em 为目标空白宽度。不要再叠加自动间距。"
+      }
+    },
+    "summary": {
+      "face": "{semantic.reading}",
+      "sizePt": 11,
+      "leadingPt": 18,
+      "afterPt": 14,
+      "color": "{semantic.ink}"
+    }
+  },
+  "component": {
+    "runningHead": {
+      "label": "{semantic.brand}",
+      "meta": "{semantic.ink}",
+      "rule": {
+        "color": "{semantic.brand}",
+        "widthPt": 0.5
+      }
+    },
+    "titleRule": {
+      "color": "{semantic.divider}",
+      "widthPt": 0.35
+    },
+    "footerRule": {
+      "color": "{semantic.divider}",
+      "widthPt": 0.35
+    },
+    "course": {
+      "color": "{semantic.brand}",
+      "sizePt": 10
+    },
+    "link": {
+      "color": "{semantic.link}"
+    },
+    "caption": {
+      "labelColor": "{semantic.ink}",
+      "labelFace": "{semantic.display}",
+      "labelPt": 9,
+      "detailColor": "{semantic.secondary}",
+      "detailFace": "{semantic.label}",
+      "detailPt": 8.5,
+      "leadingPt": 13,
+      "separatorPt": 4,
+      "beforePt": 6,
+      "afterPt": 9,
+      "spanBeforePt": 8,
+      "spanAfterPt": 12
+    },
+    "table": {
+      "headFill": "{semantic.paper}",
+      "headFace": "{semantic.display}",
+      "sizePt": 8.5,
+      "outer": {
+        "color": "{ref.site.muted}",
+        "widthPt": 0.5
+      },
+      "headRule": {
+        "color": "{semantic.frame}",
+        "widthPt": 0.35
+      },
+      "rowRule": {
+        "widthPt": 0
+      },
+      "verticalRule": {
+        "widthPt": 0
+      },
+      "bodyFace": "{semantic.label}",
+      "leadingPt": 14.1,
+      "headLeadingPt": 14.6,
+      "cellPadYPt": 1,
+      "leadingRangePt": [
+        14.1,
+        15.5
+      ],
+      "headLeadingRangePt": [
+        14.6,
+        16
+      ]
+    },
+    "plot": {
+      "labelFace": "{semantic.label}",
+      "labelPt": 10,
+      "tickPt": 9,
+      "minimumPt": 8.5,
+      "grid": {
+        "color": "{semantic.grid}",
+        "widthPt": 0.35
+      },
+      "axis": {
+        "color": "{semantic.frame}",
+        "widthPt": 0.5
+      },
+      "output": {
+        "plot": [
+          "svg",
+          "pdf"
+        ],
+        "text": "live",
+        "allowRaster": [
+          "照片",
+          "生成样本",
+          "像素观测"
+        ],
+        "keepSourceData": true
+      },
+      "strokePt": 1.35,
+      "markerDiameterPt": 7,
+      "labelColor": "{semantic.secondary}",
+      "numberColor": "{semantic.ink}",
+      "colorBy": "category",
+      "shapeBy": "category",
+      "panelBy": "checkpoint",
+      "seriesOrder": [
+        "fixed",
+        "sgd",
+        "momentum",
+        "adam"
+      ],
+      "policy": {
+        "category": "每组固定颜色与点形，跨图保持对应。同一系列可用实线杆，折线按 dashPt 区分。",
+        "many": "六组以上优先分面、直接标注或小多图，避免循环使用同一色形组合。",
+        "ordered": "连续量用明度单调的色阶。",
+        "print": "不依赖颜色。保留点形、文字与位置编码，按成品大小检查。",
+        "palette": "自定印刷配色，借鉴综合期刊常用的多通道区分方法。",
+        "type": "图中数值不小于 8.5 pt。空间不足先调整标注位置或拆分面板。图内数字优先保留可编辑文本，样本图保留原像素。"
+      },
+      "series": {
+        "fixed": {
+          "label": "固定参数",
+          "color": "#5D6778",
+          "marker": "square",
+          "dashPt": [
+            3,
+            2
+          ]
+        },
+        "sgd": {
+          "label": "SGD",
+          "color": "#0F6FB7",
+          "marker": "circle",
+          "dashPt": []
+        },
+        "momentum": {
+          "label": "Momentum",
+          "color": "#008778",
+          "marker": "diamond",
+          "dashPt": [
+            6,
+            2,
+            1,
+            2
+          ]
+        },
+        "adam": {
+          "label": "Adam",
+          "color": "#D0521C",
+          "marker": "triangle",
+          "dashPt": [
+            7,
+            2.5
+          ]
+        },
+        "extra1": {
+          "label": "备用一",
+          "color": "#9256A8",
+          "marker": "cross",
+          "dashPt": [
+            1,
+            2
+          ]
+        },
+        "extra2": {
+          "label": "备用二",
+          "color": "#A27006",
+          "marker": "triangle-down",
+          "dashPt": [
+            5,
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      "defaultOrder": [
+        "sgd",
+        "adam",
+        "momentum",
+        "extra1",
+        "extra2",
+        "fixed"
+      ],
+      "usage": "独立 mplstyle 对应 standard。ap.subplots 默认 profile=\"auto\"，也可指定 compact、standard、wide。ap.sizes(profile) 返回字号，标数值时可用 ax.text(..., fontsize=ap.sizes()[\"valuePt\"])。seriesOrder 记录优化器示例，defaultOrder 控制普通绘图顺序。",
+      "legendPt": 9.1,
+      "valuePt": 8.5,
+      "titlePt": 11,
+      "panelLetterPt": 11,
+      "directLabelPt": 11,
+      "profiles": {
+        "compact": {
+          "tickPt": 8.9,
+          "labelPt": 9,
+          "legendPt": 9.1,
+          "titlePt": 9.25
+        },
+        "standard": {},
+        "wide": {
+          "tickPt": 10.25,
+          "labelPt": 10,
+          "legendPt": 10.25,
+          "titlePt": 11
+        }
+      },
+      "sizing": {
+        "compactBelowMm": 75,
+        "wideFromMm": 140,
+        "rule": "默认按图宽除以横向面板数选择，低于 75 mm 用 compact，达到 140 mm 用 wide，其余用 standard。分档阈值是模板默认值，非印刷标准。各档继承 plot 中未覆盖的键。"
+      }
+    },
+    "samplePanel": {
+      "rowLabel": {
+        "face": "{semantic.display}",
+        "sizePt": 10,
+        "color": "{semantic.ink}",
+        "leadingPt": 15
+      },
+      "columnLabel": {
+        "face": "{semantic.display}",
+        "sizePt": 9,
+        "color": "{semantic.secondary}"
+      },
+      "prediction": {
+        "numberPt": 10,
+        "arrowPt": 8.5,
+        "labelPt": 9.5,
+        "correct": "#006F63",
+        "incorrect": "#B14315"
+      }
+    },
+    "prompt": {
+      "labelPt": 9,
+      "labelFace": "{semantic.display}",
+      "labelColor": "{semantic.brand}",
+      "bodyPt": 10,
+      "descriptionPt": 10.5,
+      "leadingPt": 16.5,
+      "fill": "{semantic.paper}",
+      "bodyFace": "{semantic.reading}"
+    }
+  },
+  "checks": [
+    "A4 版心 183 mm，双栏各 89 mm，栏间 5 mm。",
+    "页眉、分类、章节编号使用品牌色，次文字独立设色。",
+    "固定实验组用相同 series 键，灰度下检查点形和线型。",
+    "以成品尺寸导出 PDF 和 SVG，检查文字、线宽、裁切和嵌入图像。",
+    "按插入文档后的实际尺寸检查刻度、图例和数据标注。strict=True 仅检查导出图。",
+    "表格、图注说明 8.5 pt，图题 9 pt。图题和图注同一行时保留 4 pt 间隔。"
+  ]
+}

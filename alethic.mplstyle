@@ -1,0 +1,55 @@
+# Alethic Insight / Print D.3 · standalone Matplotlib 3.8+
+# plt.style.use("./alethic.mplstyle")  # before creating axes
+# Standard profile, minimum 8.5 pt at final size.
+# Width 89 mm. For two-column spans use figsize=(183/25.4, 105/25.4).
+# Source Sans 3 + Source Han Sans SC. The helper detects local fallbacks.
+figure.figsize: 3.503937, 2.335958
+figure.constrained_layout.use: True
+figure.facecolor: white
+savefig.facecolor: white
+savefig.bbox: standard
+savefig.dpi: 300
+savefig.transparent: False
+font.family: Source Sans 3, Source Han Sans SC, DejaVu Sans
+font.size: 10
+text.color: 151627
+axes.facecolor: white
+axes.edgecolor: 80869A
+axes.labelcolor: 30384D
+axes.labelsize: 10
+axes.titlesize: 11
+axes.titleweight: bold
+axes.linewidth: 0.5
+axes.spines.top: False
+axes.spines.right: False
+axes.axisbelow: True
+axes.grid: True
+axes.grid.axis: y
+axes.prop_cycle: cycler('color', ['0F6FB7','D0521C','008778','9256A8','A27006','5D6778']) + cycler('marker', ['o','^','D','P','v','s']) + cycler('linestyle', ['-', (0,(7,2.5)), (0,(6,2,1,2)), (0,(1,2)), (0,(5,2,2,2)), (0,(3,2))])
+grid.color: DADCE5
+grid.linewidth: 0.35
+grid.linestyle: -
+lines.linewidth: 1.35
+lines.markersize: 7
+lines.markeredgewidth: 0.5
+lines.scale_dashes: False
+lines.dashed_pattern: 7, 2.5
+lines.dashdot_pattern: 6, 2, 1, 2
+lines.dotted_pattern: 1, 2
+xtick.color: 30384D
+ytick.color: 30384D
+xtick.labelsize: 9
+ytick.labelsize: 9
+xtick.major.width: 0.5
+ytick.major.width: 0.5
+xtick.major.size: 3
+ytick.major.size: 3
+legend.frameon: False
+legend.fontsize: 9.1
+legend.title_fontsize: 9.1
+legend.handlelength: 2.2
+legend.numpoints: 1
+image.cmap: viridis
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: none
