@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "Alethic Insight · Publishing",
-    "version": "0.2.3",
+    "version": "0.2.4",
     "base": "Print D.3",
     "paletteSource": "Alethic Insight v12.1 / design-tokens.json / colors.light",
     "format": "自定义 JSON；{a.b} 为根节点起的完整引用。Pt 为物理点，Mm 为毫米，Em 为相对正文大小，色值为 sRGB。",
@@ -9,7 +9,7 @@
     "usage": {
       "latex": "XeLaTeX 编译两次。示例见 alethic.cls。表格使用 \\atable，图题使用 \\aicaptiontitle{...}，另有 \\airowlabel 和 \\aipromptlabel。",
       "word": "双击 alethic.dotx，保留分节符。Caption 用于图注，AI Figure Label 用于编号和图题。AI Table 与 AI Table Head 用于表格。可选 AI Row Label、AI Prompt 和 AI Prompt Label 排样本与提示词。",
-      "fonts": "安装思源宋体 SC Medium、思源黑体 SC Regular/Bold、Ysabeau Office 和 Source Sans 3。字体不随本包分发。",
+      "fonts": "安装思源宋体 SC Medium/Bold、思源黑体 SC Regular/Bold、Ysabeau Office 和 Source Sans 3。字体不随本包分发。",
       "plots": "Python 3.10+，Matplotlib 3.8+。将 alethic_plot.py、alethic.mplstyle 和本文件放在同一目录。"
     },
     "palette": "Print D.1"

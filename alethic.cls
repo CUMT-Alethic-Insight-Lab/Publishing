@@ -3,7 +3,7 @@
 %% Dependencies: xeCJK, zhnumber, fontspec, geometry, titlesec, caption,
 %% fancyhdr, graphicx, xcolor, booktabs, amsmath and hyperref.
 %% Optional fixcmex supports fractional point sizes in math.
-%% Preferred fonts: Source Han Serif SC Medium, Source Han Sans SC,
+%% Preferred fonts: Source Han Serif SC Medium/Bold, Source Han Sans SC Regular/Bold,
 %% Ysabeau Office and Source Sans 3 (install regular and bold).
 %%
 %% Minimal example / 最小示例
@@ -28,7 +28,7 @@
 %% Optional [onecolumn] keeps all content full width. \maketitle[摘要] is
 %% shorthand for \summary{摘要}\maketitle. Do not use both for different texts.
 \NeedsTeXFormat{LaTeX2e}[2022-06-01]
-\ProvidesClass{alethic}[2026/12/24 v0.2.3 Alethic Insight Print D.3]
+\ProvidesClass{alethic}[2026/12/25 v0.2.4 Alethic Insight Print D.3]
 \RequirePackage{iftex}
 \RequireXeTeX
 \newif\ifAI@experiments
@@ -59,15 +59,20 @@
 \IfFontExistsTF{Source Sans 3}
   {\setsansfont{Source Sans 3}}
   {\ClassWarningNoLine{alethic}{Source Sans 3 unavailable. Using Latin Modern Sans}}
-\IfFontExistsTF{Source Han Serif SC Medium}
+%% Select a pair together so that a missing Bold face cannot break fontspec.
+\newcommand{\AI@ifpair}[4]{%
+  \IfFontExistsTF{#1}{\IfFontExistsTF{#2}{#3}{#4}}{#4}}
+\AI@ifpair{Source Han Serif SC Medium}{Source Han Serif SC Bold}
   {\setCJKmainfont[BoldFont={Source Han Serif SC Bold}]{Source Han Serif SC Medium}}
-  {\ClassWarningNoLine{alethic}{Install Source Han Serif SC Medium for D.3}
-   \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}
+  {\ClassWarningNoLine{alethic}{Install Source Han Serif SC Medium and Bold for D.3}
+   \AI@ifpair{Noto Serif CJK SC}{Noto Serif CJK SC Bold}
+     {\setCJKmainfont[BoldFont={Noto Serif CJK SC Bold}]{Noto Serif CJK SC}}
      {\setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}}}
-\IfFontExistsTF{Source Han Sans SC}
+\AI@ifpair{Source Han Sans SC}{Source Han Sans SC Bold}
   {\setCJKsansfont[BoldFont={Source Han Sans SC Bold}]{Source Han Sans SC}}
-  {\ClassWarningNoLine{alethic}{Install Source Han Sans SC for D.3}
-   \IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}
+  {\ClassWarningNoLine{alethic}{Install Source Han Sans SC Regular and Bold for D.3}
+   \AI@ifpair{Noto Sans CJK SC}{Noto Sans CJK SC Bold}
+     {\setCJKsansfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Sans CJK SC}}
      {\setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}}}
 \xeCJKsetup{CJKecglue={\hskip .1625em plus .03em minus .02em}}
 %% Numeric runs between Han characters. Keep the neighbours together.
