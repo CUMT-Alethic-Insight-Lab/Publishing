@@ -1,6 +1,6 @@
 # Alethic Insight Publishing
 
-Print D.3（v0.2.3）提供 A4 中英混排的研究报告模板和绘图样式。Word 与 XeLaTeX 模板采用相同的版面规格，可用 Matplotlib 产出适合插入正文的矢量图。
+Print D.3（v0.2.4）提供 A4 中英混排的研究报告模板和绘图样式。Word 与 XeLaTeX 模板采用相同的版面规格，可用 Matplotlib 产出适合插入正文的矢量图。
 
 ## Word
 
@@ -15,7 +15,7 @@ xelatex -halt-on-error -output-directory=examples examples/report.tex
 xelatex -halt-on-error -output-directory=examples examples/report.tex
 ```
 
-Word 和 XeLaTeX 的参考字体为思源宋体 SC Medium、思源黑体 SC Regular/Bold、Ysabeau Office 和 Source Sans 3。请另行安装字体。
+Word 和 XeLaTeX 的参考字体为思源宋体 SC Medium/Bold、思源黑体 SC Regular/Bold、Ysabeau Office 和 Source Sans 3。请另行安装字体。XeLaTeX 分别检查宋体和黑体。任一所需字重缺失时，该系列改用 Noto Serif/Sans CJK SC，仍不齐时使用 TeX 发行版的 Fandol 宋体或黑体。拉丁字体缺失时使用 Latin Modern。回退会影响换行，交稿前请复核版面。
 
 ## Matplotlib
 
@@ -37,7 +37,18 @@ python scripts/package_release.py --check
 python scripts/package_release.py
 ```
 
-第一条命令检查设计参数引用、版本和 Word 模板结构。第二条命令生成并校验 `dist/Alethic-Publishing-D3-0.2.3.zip`。版本变更见 [CHANGELOG](CHANGELOG.md)。
+第一条命令检查所有输入非空、设计参数引用、版本、Word 单栏转双栏分节及图注。第二条命令生成 ZIP 并核对内容，不覆盖已有同名包。源码回归可运行 `python -m unittest discover -s tests`。
+
+### 发布前实测 ZIP
+
+在构建时的同一源码目录执行。将 LibreOffice 的 `soffice` 和 `xelatex` 加入 PATH。没有 `xelatex` 时可用 Tectonic，首次运行可能需联网下载 TeX 资源。仅渲染检查需要额外安装 PyMuPDF。
+
+```sh
+python -m pip install "matplotlib>=3.8" "PyMuPDF>=1.24.3"
+python scripts/package_release.py --render dist/Alethic-Publishing-D3-0.2.4.zip
+```
+
+脚本核对 ZIP 清单及每个文件的内容，在新的 `dist/preflight-*/release/` 目录解压并运行示例。检查 LibreOffice 转出的 PDF 标题与图注、两遍 TeX 排版后的正文、绘图 PDF 标签和 SVG 可编辑文字。记录控制台中的渲染器版本、PDF 字体及 ZIP 的 SHA-256。LibreOffice 的结果不能保证 Microsoft Word 中的分页相同。版本变更见 [CHANGELOG](CHANGELOG.md)。
 
 ## 许可
 

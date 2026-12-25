@@ -1,6 +1,7 @@
 """Validate the tracked publishing templates and build a distribution ZIP."""
 
 import argparse
+from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
@@ -22,10 +23,16 @@ FILES = (
     "examples/report.tex",
     "examples/plot.py",
     "scripts/package_release.py",
+    "scripts/render_release.py",
+    "tests/test_release.py",
 )
 
 
 def release_name(files):
+    for name in FILES:
+        if not files[name].strip():
+            raise ValueError(f"Empty release input: {name}")
+
     token_text = files["design-tokens.json"].decode("utf-8")
     tokens = json.loads(token_text)
     references = re.findall(r'"\{([A-Za-z][\w.]*)\}"', token_text)
@@ -61,13 +68,35 @@ def check_word(data):
         ):
             raise ValueError("Expected a macro-free Word template")
 
-        for name in ("word/document.xml", "word/styles.xml"):
-            ElementTree.fromstring(template.read(name))
+        w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+        document = ElementTree.fromstring(template.read("word/document.xml"))
+        styles = ElementTree.fromstring(template.read("word/styles.xml"))
+        sections = list(document.iter(w + "sectPr"))
+        columns = [section.find(w + "cols") for section in sections]
+        if [col.get(w + "num", "1") if col is not None else "1" for col in columns] != ["1", "2"]:
+            raise ValueError("Expected a full-width section followed by two columns")
+        if not {"Caption", "AIFigureLabel"} <= {s.get(w + "styleId") for s in styles}:
+            raise ValueError("Missing caption styles")
+        captions = document.findall(f".//{w}p/{w}pPr/{w}pStyle[@{w}val='Caption']/../..")
+        if not any(
+            p.find(f".//{w}rStyle[@{w}val='AIFigureLabel']") is not None
+            and any("SEQ Figure" in (field.text or "") for field in p.iter(w + "instrText"))
+            and any("两种模型的训练过程" in (t.text or "") for t in p.iter(w + "t"))
+            for p in captions
+        ):
+            raise ValueError("Missing numbered figure caption in the sample")
 
         core = ElementTree.fromstring(template.read("docProps/core.xml"))
         for part in core:
             if part.tag.rsplit("}", 1)[-1] in {"creator", "lastModifiedBy"} and (part.text or "").strip():
                 raise ValueError("Remove personal author metadata from the Word template")
+
+
+def check_archive(archive, files):
+    if archive.namelist() != list(files) or any(
+        archive.read(name) != data for name, data in files.items()
+    ):
+        raise ValueError("The archive contents do not match the verified inputs")
 
 
 def write_release(target, files):
@@ -80,18 +109,18 @@ def write_release(target, files):
             archive.writestr(info, data, compress_type=ZIP_DEFLATED)
 
     with ZipFile(bundle) as archive:
-        if archive.namelist() != list(files) or any(
-            archive.read(name) != data for name, data in files.items()
-        ):
-            raise ValueError("The archive contents do not match the verified inputs")
+        check_archive(archive, files)
 
     target.parent.mkdir(exist_ok=True)
-    target.write_bytes(bundle.getvalue())
+    with target.open("xb") as output:
+        output.write(bundle.getvalue())
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="validate the inputs without writing a ZIP")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--render", type=Path, metavar="ZIP", help="render an exact copy of this release")
+    mode.add_argument("--check", action="store_true", help="validate the inputs without writing a ZIP")
     args = parser.parse_args()
 
     files = {name: (ROOT / name).read_bytes() for name in FILES}
@@ -99,6 +128,16 @@ def main():
     check_word(files["alethic.dotx"])
     if args.check:
         print(f"Validated {len(files)} inputs for {name}")
+        return
+
+    if args.render:
+        from render_release import render
+
+        data = args.render.read_bytes()
+        with ZipFile(BytesIO(data)) as archive:
+            check_archive(archive, files)
+            render(archive, ROOT / "dist")
+        print(f"Verified {name} SHA256 {sha256(data).hexdigest()}")
         return
 
     target = ROOT / "dist" / name
